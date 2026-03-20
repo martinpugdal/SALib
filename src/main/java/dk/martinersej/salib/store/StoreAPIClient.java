@@ -226,7 +226,7 @@ public class StoreAPIClient {
 
             JsonObject productObj = obj.getAsJsonObject("product");
             Product product = new Product(
-                productObj.has("id") ? productObj.get("id").getAsInt() : 0,
+                productObj.has("id") ? productObj.get("id").getAsString() : "",
                 productObj.has("name") ? productObj.get("name").getAsString() : "Unknown",
                 productObj.has("price") ? productObj.get("price").getAsDouble() : 0.0,
                 productObj.has("type") ? productObj.get("type").getAsString() : "",
