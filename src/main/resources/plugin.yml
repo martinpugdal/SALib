@@ -1,0 +1,16 @@
+name: SALib
+version: '${version}'
+main: dk.martinersej.salib.SALib
+description: SuperAwesome store & vote handling library with proper error handling
+load: STARTUP
+
+commands:
+  salib:
+    description: SALib admin commands
+    usage: /salib <reload>
+    permission: salib.reload
+
+permissions:
+  salib.reload:
+    description: Allows reloading the SALib config
+    default: op

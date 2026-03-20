@@ -1,0 +1,13 @@
+api:
+  base-url: "https://api.superawesome.dk/storeapi/v2"
+  key: ""
+
+purchases:
+  enabled: true
+  interval-seconds: 30
+
+votes:
+  enabled: true
+  interval-seconds: 30
+
+debug: false

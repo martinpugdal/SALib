@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Keep Gradle wrapper JAR tracked
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Java artifacts
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Local run directories
+run/
+runs/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Misc temp files
+*~
