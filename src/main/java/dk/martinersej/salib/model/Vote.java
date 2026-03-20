@@ -4,17 +4,17 @@ import java.util.UUID;
 
 public class Vote {
 
-    private final int id;
+    private final String id;
     private final UUID playerUuid;
     private final long date;
 
-    public Vote(int id, UUID playerUuid, long date) {
+    public Vote(String id, UUID playerUuid, long date) {
         this.id = id;
         this.playerUuid = playerUuid;
         this.date = date;
     }
 
-    public int id() {
+    public String id() {
         return id;
     }
 

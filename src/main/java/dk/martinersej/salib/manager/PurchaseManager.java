@@ -19,7 +19,7 @@ public class PurchaseManager {
     private final StoreAPIClient storeClient;
     private final SALibConfig config;
     private final Logger logger;
-    private final Set<Integer> processingIds = new HashSet<>();
+    private final Set<String> processingIds = new HashSet<>();
 
     private BukkitTask pollingTask;
 

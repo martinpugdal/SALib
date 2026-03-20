@@ -58,9 +58,9 @@ public class StoreAPIClient {
         });
     }
 
-    public CompletableFuture<Boolean> confirmPurchase(int purchaseId) {
+    public CompletableFuture<Boolean> confirmPurchase(String purchaseId) {
         JsonObject json = new JsonObject();
-        json.addProperty("purchase", String.valueOf(purchaseId));
+        json.addProperty("purchase", purchaseId);
         String body = gson.toJson(json);
 
         return CompletableFuture.supplyAsync(() -> {
@@ -78,13 +78,13 @@ public class StoreAPIClient {
         });
     }
 
-    public CompletableFuture<Boolean> rejectPurchase(int purchaseId) {
+    public CompletableFuture<Boolean> rejectPurchase(String purchaseId) {
         return rejectPurchase(purchaseId, "Purchase rejected by handler");
     }
 
-    public CompletableFuture<Boolean> rejectPurchase(int purchaseId, String reason) {
+    public CompletableFuture<Boolean> rejectPurchase(String purchaseId, String reason) {
         JsonObject json = new JsonObject();
-        json.addProperty("purchase", String.valueOf(purchaseId));
+        json.addProperty("purchase", purchaseId);
         json.addProperty("reason", reason);
         String body = gson.toJson(json);
 
@@ -129,9 +129,9 @@ public class StoreAPIClient {
         });
     }
 
-    public CompletableFuture<Boolean> confirmVote(int voteId) {
+    public CompletableFuture<Boolean> confirmVote(String voteId) {
         JsonObject json = new JsonObject();
-        json.addProperty("vote", String.valueOf(voteId));
+        json.addProperty("vote", voteId);
         String body = gson.toJson(json);
 
         return CompletableFuture.supplyAsync(() -> {
@@ -149,13 +149,13 @@ public class StoreAPIClient {
         });
     }
 
-    public CompletableFuture<Boolean> rejectVote(int voteId) {
+    public CompletableFuture<Boolean> rejectVote(String voteId) {
         return rejectVote(voteId, "Vote rejected by handler");
     }
 
-    public CompletableFuture<Boolean> rejectVote(int voteId, String reason) {
+    public CompletableFuture<Boolean> rejectVote(String voteId, String reason) {
         JsonObject json = new JsonObject();
-        json.addProperty("vote", String.valueOf(voteId));
+        json.addProperty("vote", voteId);
         json.addProperty("reason", reason);
         String body = gson.toJson(json);
 
@@ -226,20 +226,20 @@ public class StoreAPIClient {
 
             JsonObject productObj = obj.getAsJsonObject("product");
             Product product = new Product(
-                productObj.has("id") ? productObj.get("id").getAsString() : "",
-                productObj.has("name") ? productObj.get("name").getAsString() : "Unknown",
-                productObj.has("price") ? productObj.get("price").getAsDouble() : 0.0,
-                productObj.has("type") ? productObj.get("type").getAsString() : "",
-                productObj.has("duration") ? productObj.get("duration").getAsInt() : 0,
-                productObj.has("quantity") ? productObj.get("quantity").getAsInt() : 1
+                productObj.has("id") && !productObj.get("id").isJsonNull() ? productObj.get("id").getAsString() : "",
+                productObj.has("name") && !productObj.get("name").isJsonNull() ? productObj.get("name").getAsString() : "Unknown",
+                productObj.has("price") && !productObj.get("price").isJsonNull() ? productObj.get("price").getAsDouble() : 0.0,
+                productObj.has("type") && !productObj.get("type").isJsonNull() ? productObj.get("type").getAsString() : "",
+                productObj.has("duration") && !productObj.get("duration").isJsonNull() ? productObj.get("duration").getAsInt() : 0,
+                productObj.has("quantity") && !productObj.get("quantity").isJsonNull() ? productObj.get("quantity").getAsInt() : 1
             );
 
             purchases.add(new Purchase(
-                obj.has("id") ? obj.get("id").getAsInt() : Integer.parseInt(obj.get("id").getAsString()),
+                obj.has("id") && !obj.get("id").isJsonNull() ? obj.get("id").getAsString() : "",
                 UUID.fromString(obj.get("uuid").getAsString()),
                 product,
-                obj.get("amount").getAsDouble(),
-                obj.has("quantity") ? obj.get("quantity").getAsInt() : 1
+                obj.has("amount") && !obj.get("amount").isJsonNull() ? obj.get("amount").getAsDouble() : 0.0,
+                obj.has("quantity") && !obj.get("quantity").isJsonNull() ? obj.get("quantity").getAsInt() : 1
             ));
         }
 
@@ -257,9 +257,9 @@ public class StoreAPIClient {
         for (JsonElement element : array) {
             JsonObject obj = element.getAsJsonObject();
             votes.add(new Vote(
-                obj.has("id") ? obj.get("id").getAsInt() : Integer.parseInt(obj.get("id").getAsString()),
+                obj.has("id") && !obj.get("id").isJsonNull() ? obj.get("id").getAsString() : "",
                 UUID.fromString(obj.get("uuid").getAsString()),
-                obj.has("date") ? obj.get("date").getAsLong() : 0L
+                obj.has("date") && !obj.get("date").isJsonNull() ? obj.get("date").getAsLong() : 0L
             ));
         }
 
